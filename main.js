@@ -39,6 +39,32 @@ document.getElementById('lotto-btn').addEventListener('click', () => {
   }
 });
 
+const contactForm = document.getElementById('contact-form');
+contactForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const status = document.getElementById('form-status');
+  const btn = contactForm.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = '전송 중...';
+
+  const res = await fetch(contactForm.action, {
+    method: 'POST',
+    body: new FormData(contactForm),
+    headers: { Accept: 'application/json' }
+  });
+
+  if (res.ok) {
+    status.textContent = '문의가 성공적으로 전송되었습니다. 감사합니다!';
+    status.className = 'status-success';
+    contactForm.reset();
+  } else {
+    status.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해주세요.';
+    status.className = 'status-error';
+  }
+  btn.disabled = false;
+  btn.textContent = '문의 보내기';
+});
+
 document.getElementById('theme-btn').addEventListener('click', () => {
   const html = document.documentElement;
   const isDark = html.getAttribute('data-theme') === 'dark';

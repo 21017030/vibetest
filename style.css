@@ -111,3 +111,73 @@ h1 {
 .ball.red    { background: #e63946; }
 .ball.gray   { background: #888888; }
 .ball.green  { background: #2ecc71; }
+
+.contact-section {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 60px;
+}
+
+.contact-section h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--subtext);
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #e63946;
+}
+
+.contact-section button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  background: var(--btn-bg);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.contact-section button[type="submit"]:hover {
+  background: var(--btn-hover);
+}
+
+.contact-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#form-status {
+  margin-top: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.status-success { color: #2ecc71; }
+.status-error   { color: #e63946; }
