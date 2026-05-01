@@ -315,3 +315,70 @@ h1 { margin-bottom: 8px; font-size: 28px; }
 #form-status { margin-top: 12px; font-size: 14px; }
 .status-success { color: #2ecc71; }
 .status-error   { color: #e63946; }
+
+/* ── 콘텐츠 박스 ── */
+.info-box {
+  width: 100%;
+  max-width: 680px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 32px;
+  margin-top: 40px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  text-align: left;
+  line-height: 1.8;
+}
+
+.info-box h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+
+.info-box h3 {
+  font-size: 16px;
+  margin: 20px 0 6px;
+  color: var(--btn-bg);
+}
+
+.info-box p {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+/* ── 푸터 ── */
+.site-footer {
+  margin-top: 80px;
+  padding: 32px 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--subtext);
+}
+
+.footer-link {
+  background: none;
+  border: none;
+  color: var(--subtext);
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.footer-link:hover { color: var(--text); }
+
+.footer-copy {
+  font-size: 13px;
+  color: var(--subtext);
+  margin: 0;
+}

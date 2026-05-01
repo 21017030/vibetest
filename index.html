@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>동물상 테스트</title>
+  <title>동물상 테스트 - 나는 강아지상? 고양이상?</title>
+  <meta name="description" content="AI가 내 사진을 분석해 강아지상인지 고양이상인지 알려드립니다. 로또 번호 생성기도 함께 제공합니다." />
+  <meta name="keywords" content="동물상 테스트, 강아지상, 고양이상, AI 테스트, 로또 번호 생성기" />
+  <meta property="og:title" content="동물상 테스트 - 나는 강아지상? 고양이상?" />
+  <meta property="og:description" content="AI가 내 사진을 분석해 강아지상인지 고양이상인지 알려드립니다." />
+  <meta property="og:type" content="website" />
   <link href='/style.css' rel='stylesheet'>
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
@@ -14,6 +19,7 @@
     <div class="nav-links">
       <button class="nav-btn active" data-page="animal">동물상 테스트</button>
       <button class="nav-btn" data-page="lotto">로또 번호</button>
+      <button class="nav-btn" data-page="about">소개</button>
       <button class="nav-btn" data-page="contact">제휴 문의</button>
     </div>
     <button id="theme-btn">🌙 다크모드</button>
@@ -22,7 +28,7 @@
   <!-- 동물상 테스트 -->
   <section id="page-animal" class="page active">
     <h1>나는 강아지상? 고양이상?</h1>
-    <p class="desc">사진을 업로드하면 AI가 동물상을 분석해드립니다.</p>
+    <p class="desc">사진을 업로드하면 AI가 동물상을 무료로 분석해드립니다.</p>
 
     <div id="drop-zone">
       <input type="file" id="img-upload" accept="image/*" />
@@ -40,18 +46,71 @@
     </div>
 
     <p id="model-status">모델 로딩 중...</p>
+
+    <article class="info-box">
+      <h2>동물상 테스트란?</h2>
+      <p>동물상 테스트는 사람의 얼굴이 특정 동물의 인상과 닮았는지 분석하는 재미있는 테스트입니다. 최근 SNS와 커뮤니티에서 큰 인기를 끌고 있으며, 강아지상과 고양이상이 가장 대표적입니다.</p>
+      <h3>강아지상의 특징</h3>
+      <p>강아지상은 일반적으로 둥글고 부드러운 눈매, 넓은 미간, 도톰한 입술, 전반적으로 따뜻하고 친근한 인상을 가진 얼굴형을 말합니다. 귀엽고 친근한 이미지를 주는 것이 특징입니다.</p>
+      <h3>고양이상의 특징</h3>
+      <p>고양이상은 날카롭고 시크한 눈매, 좁은 미간, 갸름한 얼굴형, 전반적으로 세련되고 도도한 인상을 가진 얼굴형을 말합니다. 쿨하고 세련된 이미지를 주는 것이 특징입니다.</p>
+      <h3>이 AI는 어떻게 작동하나요?</h3>
+      <p>Google의 Teachable Machine 플랫폼을 활용해 학습된 이미지 분류 모델을 사용합니다. 업로드된 사진을 실시간으로 분석하여 강아지상과 고양이상의 확률을 계산합니다. 모든 분석은 브라우저 내에서 이루어지며 서버에 사진이 저장되지 않습니다.</p>
+    </article>
   </section>
 
   <!-- 로또 번호 -->
   <section id="page-lotto" class="page hidden">
     <h1>로또 번호 생성기</h1>
+    <p class="desc">행운의 번호를 무료로 생성해드립니다. 한 번에 5게임 제공!</p>
     <button id="lotto-btn">번호 생성</button>
     <div id="lotto-result"></div>
+
+    <article class="info-box">
+      <h2>로또란?</h2>
+      <p>로또 6/45는 대한민국의 대표적인 복권으로, 1부터 45까지의 숫자 중 6개를 선택해 당첨 번호와 일치하는 개수에 따라 1등부터 5등까지 당첨됩니다. 매주 토요일 오후 8시 45분에 추첨이 진행됩니다.</p>
+      <h3>당첨 등수 기준</h3>
+      <p><strong>1등</strong> — 6개 번호 일치 / <strong>2등</strong> — 5개 + 보너스 번호 일치 / <strong>3등</strong> — 5개 일치 / <strong>4등</strong> — 4개 일치 (5만원 고정) / <strong>5등</strong> — 3개 일치 (5천원 고정)</p>
+      <h3>번호 생성 방법</h3>
+      <p>본 서비스는 JavaScript의 난수 생성 알고리즘을 활용하여 1~45 사이의 숫자 6개를 중복 없이 무작위로 추출합니다. 통계적으로 완전한 무작위 선택이므로 어떤 번호도 동등한 확률을 가집니다.</p>
+    </article>
+  </section>
+
+  <!-- 소개 -->
+  <section id="page-about" class="page hidden">
+    <h1>서비스 소개</h1>
+    <p class="desc">재미있고 유용한 AI 도구를 무료로 제공합니다.</p>
+
+    <article class="info-box">
+      <h2>이 사이트에 대하여</h2>
+      <p>본 사이트는 누구나 무료로 이용할 수 있는 AI 기반 재미 서비스를 제공합니다. 복잡한 회원가입 없이 바로 사용할 수 있으며, 모든 서비스는 완전 무료입니다.</p>
+
+      <h3>제공 서비스</h3>
+      <p><strong>동물상 테스트</strong> — Google Teachable Machine으로 학습된 AI 모델이 사진을 분석해 강아지상과 고양이상 중 어느 쪽에 가까운지 알려드립니다. 업로드된 사진은 서버에 저장되지 않으며, 모든 분석은 사용자의 브라우저에서 직접 처리됩니다.</p>
+      <p><strong>로또 번호 생성기</strong> — 완전 무작위 알고리즘으로 로또 번호를 생성합니다. 한 번에 5게임 분량의 번호를 제공하며, 실제 로또 공 색상 규칙에 맞게 번호별로 색상을 구분하여 표시합니다.</p>
+
+      <h3>개인정보 보호</h3>
+      <p>본 사이트는 사용자의 개인정보를 수집하거나 저장하지 않습니다. 동물상 테스트에 사용되는 이미지는 브라우저 메모리에서만 처리되며, 외부 서버로 전송되지 않습니다. 자세한 내용은 개인정보처리방침을 확인해 주세요.</p>
+
+      <h3>문의 및 제휴</h3>
+      <p>서비스 이용 중 불편한 점이나 제휴 문의는 상단의 '제휴 문의' 메뉴를 통해 연락해 주세요. 빠른 시일 내에 답변 드리겠습니다.</p>
+    </article>
+
+    <article class="info-box">
+      <h2>자주 묻는 질문</h2>
+      <h3>Q. 동물상 테스트 결과가 정확한가요?</h3>
+      <p>A. 본 테스트는 AI 모델을 활용한 재미용 서비스입니다. 결과는 참고용으로만 활용하시고, 절대적인 기준으로 받아들이지 않으시길 권장합니다.</p>
+      <h3>Q. 업로드한 사진은 어디에 저장되나요?</h3>
+      <p>A. 업로드된 사진은 서버에 전송되거나 저장되지 않습니다. 분석은 전적으로 사용자의 브라우저 내에서 이루어집니다.</p>
+      <h3>Q. 로또 번호 생성기로 당첨될 수 있나요?</h3>
+      <p>A. 로또는 순수한 확률 게임입니다. 본 서비스의 번호 생성기는 완전 무작위로 동작하며, 특정 번호의 당첨을 보장하지 않습니다. 책임감 있는 복권 구매를 권장합니다.</p>
+    </article>
   </section>
 
   <!-- 제휴 문의 -->
   <section id="page-contact" class="page hidden">
     <h1>제휴 문의</h1>
+    <p class="desc">광고, 제휴, 협업 등 다양한 문의를 환영합니다.</p>
     <form id="contact-form" action="https://formspree.io/f/xgodvedy" method="POST">
       <div class="form-group">
         <label for="name">이름</label>
@@ -73,6 +132,49 @@
     </form>
     <p id="form-status"></p>
   </section>
+
+  <!-- 개인정보처리방침 -->
+  <section id="page-privacy" class="page hidden">
+    <h1>개인정보처리방침</h1>
+    <article class="info-box">
+      <p>본 개인정보처리방침은 본 웹사이트(이하 "사이트")가 사용자의 개인정보를 어떻게 수집, 사용, 보호하는지에 대해 설명합니다.</p>
+
+      <h2>1. 수집하는 개인정보</h2>
+      <p>본 사이트는 기본적으로 사용자의 개인정보를 수집하지 않습니다. 제휴 문의 폼을 통해 이름, 이메일 주소, 회사명, 문의 내용을 수집할 수 있으며, 이는 문의 답변 목적으로만 사용됩니다.</p>
+
+      <h2>2. 이미지 데이터</h2>
+      <p>동물상 테스트에 업로드되는 이미지는 사용자의 브라우저 내에서만 처리되며, 서버에 전송되거나 저장되지 않습니다. 브라우저 탭을 닫으면 이미지 데이터는 즉시 삭제됩니다.</p>
+
+      <h2>3. 쿠키 및 로그 데이터</h2>
+      <p>본 사이트는 서비스 개선을 위해 Google Analytics 등의 분석 도구를 사용할 수 있으며, 이를 통해 방문자 수, 페이지 조회수 등의 익명화된 통계 데이터가 수집될 수 있습니다.</p>
+
+      <h2>4. 제3자 서비스</h2>
+      <p>본 사이트는 Formspree(문의 폼), Google Teachable Machine(AI 모델), TensorFlow.js(머신러닝 처리) 등의 제3자 서비스를 이용합니다. 각 서비스의 개인정보처리방침은 해당 서비스 제공자의 정책을 따릅니다.</p>
+
+      <h2>5. 광고</h2>
+      <p>본 사이트는 Google AdSense를 통한 광고를 게재할 수 있습니다. Google은 사용자의 관심사에 맞는 광고를 제공하기 위해 쿠키를 사용할 수 있습니다. 광고 쿠키 사용을 원하지 않으시면 Google 광고 설정 페이지에서 변경하실 수 있습니다.</p>
+
+      <h2>6. 개인정보의 보호</h2>
+      <p>제휴 문의를 통해 수집된 개인정보는 문의 처리 목적 외에 사용되지 않으며, 제3자에게 제공되지 않습니다.</p>
+
+      <h2>7. 문의</h2>
+      <p>개인정보처리방침에 관한 문의사항은 제휴 문의 페이지를 통해 연락해 주시기 바랍니다.</p>
+
+      <p style="margin-top: 24px; color: var(--subtext); font-size: 13px;">최종 업데이트: 2026년 5월</p>
+    </article>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <button class="footer-link" data-page="about">소개</button>
+      <span>·</span>
+      <button class="footer-link" data-page="privacy">개인정보처리방침</button>
+      <span>·</span>
+      <button class="footer-link" data-page="contact">제휴 문의</button>
+    </div>
+    <p class="footer-copy">© 2026 동물상 테스트. All rights reserved.</p>
+  </footer>
 
   <script defer type="text/javascript" src="/main.js"></script>
 </body>

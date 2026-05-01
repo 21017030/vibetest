@@ -1,16 +1,21 @@
 // ── 페이지 전환 ──────────────────────────────────────
 // 네비게이션 버튼을 클릭하면 해당 페이지만 보이게 하고 나머지는 숨긴다
+function navigateTo(pageId) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  const targetBtn = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
+  if (targetBtn) targetBtn.classList.add('active');
+  document.getElementById('page-' + pageId).classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
 document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    // 모든 버튼에서 active 클래스 제거
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    // 모든 페이지 섹션을 숨김
-    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
-    // 클릭한 버튼에 active 클래스 추가 (강조 표시)
-    btn.classList.add('active');
-    // 버튼의 data-page 속성값으로 해당 섹션 ID를 찾아 표시
-    document.getElementById('page-' + btn.dataset.page).classList.remove('hidden');
-  });
+  btn.addEventListener('click', () => navigateTo(btn.dataset.page));
+});
+
+// 푸터 링크도 동일하게 페이지 전환
+document.querySelectorAll('.footer-link').forEach(link => {
+  link.addEventListener('click', () => navigateTo(link.dataset.page));
 });
 
 // ── 다크모드 ─────────────────────────────────────────
