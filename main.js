@@ -29,30 +29,31 @@ async function loadModel() {
 }
 loadModel();
 
-document.getElementById('img-upload').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
+async function handleFile(file) {
+  if (!file || !file.type.startsWith('image/')) return;
 
+  const dropZone = document.getElementById('drop-zone');
+  const dropContent = document.getElementById('drop-content');
   const img = document.getElementById('preview-img');
+
   img.src = URL.createObjectURL(file);
-  document.getElementById('preview-wrap').classList.remove('hidden');
+  img.classList.remove('hidden');
+  dropContent.classList.add('hidden');
+  dropZone.classList.remove('drag-over');
   document.getElementById('result-wrap').classList.add('hidden');
-  document.getElementById('upload-text').textContent = file.name;
 
   img.onload = async () => {
     if (!model) return;
     const predictions = await model.predict(img);
-
     predictions.sort((a, b) => b.probability - a.probability);
     const top = predictions[0];
 
-    const label = top.className.includes('dog') || top.className === '강아지' ? '강아지상 🐶' : '고양이상 🐱';
+    const isDogTop = top.className.includes('dog') || top.className === '강아지';
     const resultLabel = document.getElementById('result-label');
-    resultLabel.textContent = label;
-    resultLabel.className = top.className.includes('dog') || top.className === '강아지' ? 'result-dog' : 'result-cat';
+    resultLabel.textContent = isDogTop ? '강아지상 🐶' : '고양이상 🐱';
+    resultLabel.className = isDogTop ? 'result-dog' : 'result-cat';
 
-    const barsEl = document.getElementById('result-bars');
-    barsEl.innerHTML = predictions.map(p => {
+    document.getElementById('result-bars').innerHTML = predictions.map(p => {
       const pct = (p.probability * 100).toFixed(1);
       const isDog = p.className.includes('dog') || p.className === '강아지';
       return `
@@ -68,6 +69,31 @@ document.getElementById('img-upload').addEventListener('change', async (e) => {
     document.getElementById('result-wrap').classList.remove('hidden');
     document.getElementById('model-status').textContent = '';
   };
+}
+
+// 파일 input
+document.getElementById('img-upload').addEventListener('change', (e) => {
+  handleFile(e.target.files[0]);
+});
+
+// 드래그 앤 드롭
+const dropZone = document.getElementById('drop-zone');
+
+dropZone.addEventListener('click', () => document.getElementById('img-upload').click());
+
+dropZone.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  dropZone.classList.add('drag-over');
+});
+
+dropZone.addEventListener('dragleave', (e) => {
+  if (!dropZone.contains(e.relatedTarget)) dropZone.classList.remove('drag-over');
+});
+
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropZone.classList.remove('drag-over');
+  handleFile(e.dataTransfer.files[0]);
 });
 
 // ── 로또 ─────────────────────────────────────────────
