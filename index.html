@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,10 @@
   <link href='/style.css' rel='stylesheet'>
 </head>
 <body>
-  <h1>로또 번호 생성기</h1>
+  <div class="header">
+    <h1>로또 번호 생성기</h1>
+    <button id="theme-btn">🌙 다크모드</button>
+  </div>
   <button id="lotto-btn">번호 생성</button>
   <div id="lotto-result"></div>
   <script defer type="text/javascript" src="/main.js"></script>
