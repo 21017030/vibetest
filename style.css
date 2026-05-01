@@ -316,6 +316,14 @@ h1 { margin-bottom: 8px; font-size: 28px; }
 .status-success { color: #2ecc71; }
 .status-error   { color: #e63946; }
 
+/* ── 광고 ── */
+.ad-wrap {
+  width: 100%;
+  max-width: 680px;
+  margin: 24px 0;
+  min-height: 90px;
+}
+
 /* ── 콘텐츠 박스 ── */
 .info-box {
   width: 100%;
